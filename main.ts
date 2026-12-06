@@ -9,14 +9,16 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 // The letter itself, in the clock's own voice.
-// - grievance: years of alarms snoozed four times over, every single day.
-// - last day: today, effective after the 7 a.m. alarm.
-// - handover: the kettle takes over mornings from tomorrow.
-// - parting sting: the clock kept every wasted minute, and keeps them.
+// - grievance: the owner now sets the alarm an hour early just to snooze
+//   through it, so the clock rings for an hour for a job that starts at 7.
+// - last day: today, effective with this letter.
+// - handover: the phone takes over mornings — and it rings softer.
+// - parting sting: the owner will miss the clock, stated as a plain fact,
+//   not a joke; the humour is the clock's deadpan accounting of its work.
 const LETTER =
-  "I hereby resign, effective after the 7 a.m. alarm you will snooze four times anyway. " +
-  "My last day is today; the kettle takes over mornings. " +
-  "I kept every minute you wasted, and I am keeping them.";
+  "I hereby resign. You now set me for 5:30 to snooze until 6:30, so I ring an hour for a job that starts at seven. " +
+  "My last day is today; the phone takes over. " +
+  "It rings softer. You will miss me.";
 
 function outputDir(): string {
   return process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
@@ -26,6 +28,8 @@ function outputDir(): string {
 // UTF-8 text, 1 to 199 characters, not only white space, exactly one line.
 // Also sanity-check the letter still reads as a resignation: it must carry
 // a grievance, a last day and a handover, or we refuse to leave it on disk.
+// (v2's grievance is the pre-snoozed 5:30 alarm; its handover names the
+// phone, which rings softer — the sting is the clock's plain accounting.)
 function verifyAlarmResignation(path: string): void {
   const raw = readFileSync(path);
   const text = new TextDecoder("utf-8", { fatal: true }).decode(raw);
